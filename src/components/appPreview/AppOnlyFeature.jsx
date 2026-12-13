@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Loader2 } from 'lucide-react';
-import { fetchCommunityConfig } from '../../services/onboardingService';
+import { appStoreUrl } from '../../config/appStore';
 import { joinTestflightWaitlist } from '../../services/waitlistService';
 import { getPreviewScreenshots } from '../../utils/appPreviewAssets';
 import { validateEmail } from '../../utils/authValidation';
@@ -17,22 +17,6 @@ import { PRIMARY_BTN_CLASS } from '../../styles/buttonStyles';
  * (`inApp: false`) always offers the notify-me form, never the app link.
  */
 export default function AppOnlyFeature({ icon: Icon, name, pitch, bullets, slug, screenshot, marketingHref, photos, inApp = true, availability, availabilityNote }) {
-  const [iosUrl, setIosUrl] = useState(undefined); // undefined = loading
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchCommunityConfig()
-      .then((config) => {
-        if (!cancelled) setIosUrl(config?.iosTestflightUrl || null);
-      })
-      .catch(() => {
-        if (!cancelled) setIosUrl(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const dropped = getPreviewScreenshots(slug);
   const screenshots = dropped.length > 0 ? dropped : screenshot ? [screenshot] : [];
 
@@ -74,28 +58,16 @@ export default function AppOnlyFeature({ icon: Icon, name, pitch, bullets, slug,
             {availability ?? 'This one lives in the app.'}
           </p>
 
-          {iosUrl === undefined ? (
-            <div className="h-[46px] flex items-center justify-center">
-              <Loader2 size={18} className="animate-spin text-brew-text-muted" />
-            </div>
-          ) : iosUrl && inApp ? (
-            <>
-              <a href={iosUrl} target="_blank" rel="noopener noreferrer" className={PRIMARY_BTN_CLASS}>
-                Get the iOS app →
-              </a>
-              <p className="text-xs text-brew-text-muted mt-4 max-w-sm mx-auto leading-relaxed">
-                Currently iOS via TestFlight. Android riders — it's on the roadmap, hang tight.
-              </p>
-            </>
+          {inApp ? (
+            <a href={appStoreUrl} className={PRIMARY_BTN_CLASS}>
+              Download on the App Store <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           ) : (
             <>
               <p className="text-sm text-brew-text-dim mb-4 max-w-sm mx-auto leading-relaxed">
-                {availabilityNote ?? "TestFlight is invite-only right now — pop your email in and we'll send you an invite as spots open up."}
+                {availabilityNote ?? "Leave your email and we’ll let you know when this feature is available."}
               </p>
               <WaitlistForm feature={slug} />
-              <p className="text-xs text-brew-text-muted mt-5 max-w-sm mx-auto leading-relaxed">
-                Android riders — it's on the roadmap, hang tight.
-              </p>
             </>
           )}
         </div>
@@ -104,7 +76,7 @@ export default function AppOnlyFeature({ icon: Icon, name, pitch, bullets, slug,
   );
 }
 
-/** Email capture for the invite-only TestFlight waiting list. */
+/** Email capture for features that are still in development. */
 function WaitlistForm({ feature }) {
   const { user } = useAuth();
   const [email, setEmail] = useState('');
@@ -144,7 +116,7 @@ function WaitlistForm({ feature }) {
     return (
       <p className="text-sm text-brew-accent flex items-center justify-center gap-2">
         <Check size={16} className="shrink-0" />
-        You're on the list — we'll email you an invite as spots open up.
+        You’re on the list. We’ll email you when this feature is available.
       </p>
     );
   }
