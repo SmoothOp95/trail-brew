@@ -24,8 +24,8 @@ export const appPreviews = {
       'RSVP and see who\'s in',
       'Never miss a Saturday send',
     ],
-    screenshot: '/marketing/ride-together.webp',
-    marketingHref: '/ios#screenshots',
+    screenshot: '/marketing/08-events.webp',
+    marketingHref: '/ios#trails',
   },
   myTrails: {
     slug: 'my-trails',
@@ -37,8 +37,8 @@ export const appPreviews = {
       'Keep notes on lines, conditions and coffee stops',
       'Watch your trail list grow',
     ],
-    screenshot: '/marketing/trails.webp',
-    marketingHref: '/ios#screenshots',
+    screenshot: '/marketing/05-trails.webp',
+    marketingHref: '/ios#trails',
   },
   serviceDashboard: {
     slug: 'service-dashboard',
@@ -50,7 +50,7 @@ export const appPreviews = {
       'Automatic km and saddle-time totals from your rides',
       'Know when the next service is due before the creaks start',
     ],
-    screenshot: '/marketing/garage.webp',
+    screenshot: '/marketing/01-garage.webp',
     marketingHref: '/ios#garage',
   },
   findMyBike: {
