@@ -53,8 +53,16 @@ export function PrivacyPage() {
       <p>Trail Brew helps riders log rides, track bike service, and discover trails. This policy explains how the Trail Brew iOS app and website handle information.</p>
       <section className="space-y-3">
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Information in the iOS app</h2>
-        <p>The iOS app stores the bike, ride, service, and trail information you create locally on your device. If you choose to connect Apple Health, Trail Brew reads cycling workout distance and duration and can save rides you log back to Apple Health. Apple Health access is optional and can be changed in the Health app.</p>
-        <p>Trail Brew does not require an account for the iOS app and does not use your Apple Health data for advertising or sell it to third parties.</p>
+        <p>The iOS app stores the bike, ride, service, and trail information you create locally on your device. If you choose to connect Apple Health, Trail Brew reads your cycling workouts, including distance, duration and active calories. Apple Health access is optional and can be changed in the Health app.</p>
+        <p>If you allow location access, the app uses your location on your phone to show nearby trails and, if you turn on trail reminders, to notice when you reach one. We do not receive your location.</p>
+        <p>If you allow camera access, you can photograph your fork or shock to measure sag. Those photos, and any bike, part or invoice photos you add, stay on your phone.</p>
+        <p>Trail Brew does not use your Apple Health data for advertising or sell it to third parties.</p>
+      </section>
+      <section className="space-y-3">
+        <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Accounts and Garage backup</h2>
+        <p>You do not need an account to use the iOS app. If you create one, we store your email address and the rider name you choose, and we email you sign-in codes. Accounts run on Amazon Web Services in Cape Town, South Africa.</p>
+        <p>Where Garage backup is available and you are signed in, we also store a copy of your bikes, service records, suspension setups (including rider weight), rides, trails, and ride calendars there, so you can restore them on another phone. Rides imported from Apple Health are included only if you agree. Photos are not backed up.</p>
+        <p>We keep this until you delete it. To delete your account and backup, open Settings in the app, choose your account, then Delete account. Information on your phone stays there.</p>
       </section>
       <section className="space-y-3">
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Usage analytics in the iOS app</h2>
@@ -70,7 +78,7 @@ export function PrivacyPage() {
       </section>
       <section className="space-y-3">
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Sharing and retention</h2>
-        <p>We do not sell personal information. We share information only with service providers needed to operate the app and website, such as Google Firebase, or when required by law. You can ask us about, correct, or request deletion of information you supplied through the website.</p>
+        <p>We do not sell personal information. We share information only with service providers needed to operate the app and website, such as Google Firebase and Amazon Web Services, or when required by law. You can ask us about, correct, or request deletion of information you supplied through the app or website.</p>
       </section>
       <section className="space-y-3">
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Contact</h2>
