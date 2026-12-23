@@ -49,7 +49,7 @@ export function SupportPage() {
 
 export function PrivacyPage() {
   return (
-    <PublicShell eyebrow="Effective 22 December 2026" title="Privacy policy">
+    <PublicShell eyebrow="Effective 23 December 2026" title="Privacy policy">
       <p>Trail Brew helps riders log rides, track bike service, and discover trails. This policy explains how the Trail Brew iOS app and website handle information.</p>
       <section className="space-y-3">
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Information in the iOS app</h2>
@@ -62,7 +62,7 @@ export function PrivacyPage() {
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Accounts and Garage backup</h2>
         <p>You do not need an account to use the iOS app. If you create one, we store your email address and the rider name you choose, and we email you sign-in codes. Accounts run on Amazon Web Services in Cape Town, South Africa.</p>
         <p>Where Garage backup is available and you are signed in, we also store a copy of your bikes, service records, suspension setups (including rider weight), rides, trails, and ride calendars there, so you can restore them on another phone. Rides imported from Apple Health are included only if you agree. Photos are not backed up.</p>
-        <p>We keep this until you delete it. To delete your account and backup, open Settings in the app, choose your account, then Delete account. Information on your phone stays there.</p>
+        <p>We keep this until you delete it. To delete your account and backup, open Settings in the app, choose your account, then Delete account. This removes your backup from our live database straight away. Amazon Web Services keeps recovery copies of the database for up to 35 days in case we need to repair it, and after that your deleted backup cannot be recovered. Information on your phone stays there.</p>
       </section>
       <section className="space-y-3">
         <h2 className="mb-2 text-xl font-bold tracking-tight text-brew-text">Usage analytics in the iOS app</h2>
